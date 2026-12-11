@@ -862,6 +862,32 @@ p {
 }
 
 /* ---------------------------------------------------------------- footer */
+.imza {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--etiket-2);
+  font-size: 14px;
+  text-decoration: none;
+}
+.imza img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+}
+.imza b {
+  color: var(--etiket);
+  font-weight: 600;
+}
+.imza:hover {
+  text-decoration: none;
+}
+.imza:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .alt {
   margin-top: 56px;
   border-top: 1px solid var(--ayrac);
