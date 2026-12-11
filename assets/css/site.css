@@ -378,6 +378,7 @@ p {
 .hedef:focus-visible {
   outline-offset: 8px;
 }
+.hedef.fare,
 .hedef.fare:focus-visible {
   outline: none;
 }
