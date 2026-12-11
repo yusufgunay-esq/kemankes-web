@@ -233,8 +233,13 @@ function menzilKur(kok) {
   hedef.addEventListener("focus", () => {
     nisCiz();
   });
+  // A pointer click focuses the SVG too; the browser would then draw a square
+  // focus ring around the face. Keyboard use keeps it, the mouse does not need it.
+  hedef.addEventListener("pointerdown", () => hedef.classList.add("fare"));
+  hedef.addEventListener("keydown", () => hedef.classList.remove("fare"));
   hedef.addEventListener("blur", () => {
     hedef.dataset.odak = "0";
+    hedef.classList.remove("fare");
   });
   hedef.addEventListener("keydown", (e) => {
     const adim = e.shiftKey ? 2 : 7;

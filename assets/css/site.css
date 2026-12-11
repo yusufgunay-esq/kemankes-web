@@ -378,6 +378,9 @@ p {
 .hedef:focus-visible {
   outline-offset: 8px;
 }
+.hedef.fare:focus-visible {
+  outline: none;
+}
 .hedef .cizgi {
   stroke: var(--h-kagit);
   stroke-width: 1;
