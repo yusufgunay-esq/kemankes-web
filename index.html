@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemankes · Archery scorebook and group analysis</title>
+<meta name="description" content="A calm archery scorebook for Android. Plot every arrow, get the group centre and the sight clicks, score thirty rounds. No account, no ads.">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://yusufgunay-esq.github.io/kemankes-web/">
+<link rel="alternate" hreflang="en" href="https://yusufgunay-esq.github.io/kemankes-web/">
+<link rel="alternate" hreflang="tr" href="https://yusufgunay-esq.github.io/kemankes-web/tr/">
+<link rel="alternate" hreflang="x-default" href="https://yusufgunay-esq.github.io/kemankes-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kemankes">
+<meta property="og:title" content="Kemankes · Your group, not just your score">
+<meta property="og:description" content="An archery scorebook for Android that plots every arrow, finds your group centre and tells you how many clicks to move. No account, no ads. In closed testing.">
+<meta property="og:url" content="https://yusufgunay-esq.github.io/kemankes-web/">
+<meta property="og:image" content="https://yusufgunay-esq.github.io/kemankes-web/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kemankes: a World Archery target face with six arrows grouped near the gold, a group-centre cross and a sight-click line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kemankes · Your group, not just your score">
+<meta name="twitter:description" content="Archery scoring and group analysis for Android. Tap the target on the site and watch it read your group.">
+<meta name="twitter:image" content="https://yusufgunay-esq.github.io/kemankes-web/assets/img/og-en.png">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yusufgunay-esq.github.io/kemankes-web/#website",
+      "url": "https://yusufgunay-esq.github.io/kemankes-web/",
+      "name": "Kemankes",
+      "inLanguage": ["en", "tr"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Kemankes",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Android 7.0 or newer",
+      "url": "https://yusufgunay-esq.github.io/kemankes-web/",
+      "description": "Kemankes is an archery scorebook and training log for Android. Arrows are scored by touching the World Archery target face, using the line rule and the arrow shaft diameter. It computes the group centre, the one sigma group ellipse and sight adjustment in clicks for the archer's own sight screw, tracks bows, arrow sets and numbered arrows, and keeps every session on the device.",
+      "softwareVersion": "1.0",
+      "sameAs": [
+        "https://github.com/yusufgunay-esq/kemankes-web",
+        "https://yusufgunay-esq.github.io/kemankes-site/privacy.html"
+      ],
+      "author": { "@type": "Person", "name": "Yusuf Günay", "url": "https://github.com/yusufgunay-esq" },
+      "featureList": [
+        "Touch scoring on the World Archery target face with the line rule and inner 10 / X counts",
+        "Arrow shaft diameter taken into account at ring boundaries",
+        "Group centre, one sigma group ellipse and sight adjustment in clicks",
+        "Thirty standard rounds: World Archery 70 m, 60 m, 50 m, 18 m and 25 m indoor, Vegas 300, World Archery field, NFAA field",
+        "Free practice and a plain arrow counter",
+        "World Archery shooting timer with preparation phase, 120 or 240 second windows and whistle signals",
+        "Bow profiles, arrow set specifications, numbered arrow drift, sight mark table with interpolation",
+        "Average arrow trend, ring distribution, group size trend and personal bests",
+        "Local first: no account required, JSON and CSV export and import",
+        "Optional coach connection that shares only the fields the archer selects"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free to use: scoring, rounds, history, basic statistics, export, shooting timer and the first sight read. Optional Kemankeş Plus subscription and paid coach plans, billed through Google Play."
+      },
+      "publisher": { "@type": "Organization", "name": "Yusuf Günay", "email": "yusuf@gunaystudio.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Kemankes cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Shooting and logging are free: scoring, the thirty rounds, history, basic statistics, JSON and CSV export, the shooting timer and the arrow counter. The optional Kemankeş Plus subscription is 14.99 US dollars or 349 Turkish lira a year with a 14 day free trial, and there is a one time lifetime option. Coach plans are priced per coach, never per athlete. Prices are shown in the app and payment runs through Google Play." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work without an account or internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can shoot and log your first session without creating anything, and the app works on ranges with no signal. Sessions are stored on the device. An account is only used if you choose cloud sync or a coach connection." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the sight click suggestion calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kemankes takes the mean point of impact of the end, compares it with the centre of the gold, and converts that offset into centimetres using the face size and distance. It then divides by the travel of one turn of your own sight screw, such as a 1/8 inch screw at 50 metres, and reports elevation and windage in clicks. Every suggestion shows the numbers behind it, and it stays quiet when the session has too few arrows to be read." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which bows and styles does it support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Olympic recurve, compound, barebow, traditional and longbow, including the Turkish traditional bow. Bow profiles record draw weight and draw length; arrow sets record spine, shaft diameter, length and fletching, and the shaft diameter feeds the ring boundary rule." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my training data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On your phone. There is no advertising SDK, no ad pixel and no data broker in the app. You can export every session as JSON or CSV and import a backup back in. If you connect a coach, you choose field by field what is shared, and one tap ends the connection." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an iPhone version?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Kemankes is Android only today, Android 7.0 and newer, in English and Turkish, with light and dark themes. There is no iOS version and none is promised here." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="atla" href="#ana-icerik">Skip to content</a>
+
+<header class="bar">
+  <div class="icerik bar-ic">
+    <a class="mark" href="./" aria-label="Kemankes, home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M252 216 L372 216 L372 436 L296 512 L372 588 L372 808 L252 808 L280 780 L280 244 Z" fill="currentColor"/><path d="M656 216 L756 216 C748 340 656 436 536 512 C656 588 748 684 756 808 L656 808 C644 696 560 596 420 512 C560 428 644 328 656 216 Z" fill="currentColor"/><path d="M364 464 L412 512 L364 560 L316 512 Z" fill="#C6A468"/></svg>
+      Kemankes
+    </a>
+    <nav aria-label="Sections">
+      <a href="#scoring">Scoring</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#rounds">Rounds</a>
+      <a href="#kit">Equipment</a>
+      <a href="#data">Your data</a>
+    </nav>
+    <div class="bar-sag">
+      <a class="dil" href="tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a class="dugme dugme-kucuk" href="#get">Join the test</a>
+    </div>
+  </div>
+</header>
+
+<main id="ana-icerik">
+
+  <section class="hero">
+    <div class="icerik hero-izgara">
+      <div>
+        <p class="ust-etik">Archery scorebook · Android · closed testing</p>
+        <h1>Your group, not just<br>your score.</h1>
+        <p class="lede">Kemankes plots every arrow on the target face, finds the centre of your group and tells
+          you how many clicks to move. A calm scorebook for the shooting line: no account to start,
+          no ads, and it keeps working on ranges with no signal.</p>
+        <div class="cta-sira">
+          <a class="dugme" href="#get">Join the closed test</a>
+          <a class="dugme dugme-ince" href="#analysis">See what it reads</a>
+        </div>
+        <ul class="kurlar">
+          <li>Android 7.0 and newer</li>
+          <li>English and Turkish</li>
+          <li>Light and dark</li>
+          <li>No ads, no data selling</li>
+        </ul>
+      </div>
+
+      <figure class="menzil">
+        <div class="menzil-bas">
+          <span>50 m · 122 cm face</span>
+          <button class="sifirla" type="button" hidden>Reset end</button>
+          <span class="ozet" aria-hidden="true"><span data-skor>—</span> <span data-ozet>/ 60 · X 0 · 10 0 · 9 0</span></span>
+        </div>
+        <div class="hedef-kutu">
+          <svg class="hedef" viewBox="0 0 400 400" tabindex="0" role="application" aria-describedby="menzil-ipucu">
+            <g class="cizgi">
+              <circle cx="200" cy="200" r="200" fill="var(--h-beyaz)"/>
+              <circle cx="200" cy="200" r="180" fill="var(--h-beyaz)"/>
+              <circle cx="200" cy="200" r="160" fill="var(--h-siyah)"/>
+              <circle cx="200" cy="200" r="140" fill="var(--h-siyah)"/>
+              <circle cx="200" cy="200" r="120" fill="var(--h-mavi)"/>
+              <circle cx="200" cy="200" r="100" fill="var(--h-mavi)"/>
+              <circle cx="200" cy="200" r="80" fill="var(--h-kirmizi)"/>
+              <circle cx="200" cy="200" r="60" fill="var(--h-kirmizi)"/>
+              <circle cx="200" cy="200" r="40" fill="var(--h-altin)"/>
+              <circle cx="200" cy="200" r="20" fill="var(--h-altin)"/>
+              <circle cx="200" cy="200" r="10" fill="none"/>
+            </g>
+            <g class="grup">
+              <ellipse class="grup-elips" cx="200" cy="200" rx="34" ry="22"/>
+              <path class="grup-merkez" d="M191 200h18M200 191v18"/>
+            </g>
+            <g class="oklar"></g>
+            <circle class="nisangah" cx="200" cy="200" r="9"/>
+          </svg>
+        </div>
+        <figcaption class="menzil-alt">
+          <p class="hukum" data-hukum aria-live="polite">Tap the face to loose an arrow. Six arrows make an end.</p>
+          <p class="ipucu" id="menzil-ipucu">Scored the way the app scores: the ring your shaft touches counts,
+            the inner ten is an X. Keyboard — <span class="tuslar">↑ ↓ ← →</span> aim,
+            <span class="tuslar">Enter</span> loose, <span class="tuslar">R</span> reset.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="diziler">
+    <div class="icerik">
+
+      <section class="bolum" id="scoring">
+        <p class="nokta"><i>10</i> The line</p>
+        <div class="canli">
+          <h2>Tap where it landed.</h2>
+          <p class="giris">The target face is the input. Touch it and the arrow goes in where the tip went; a
+            magnifier opens under your finger for millimetre placement. In a hurry, the keypad takes a whole
+            end in seconds.</p>
+          <div class="izgara izgara-iki">
+            <ol>
+              <li><span><b>World Archery scoring, line rule included.</b> An arrow on the line is scored by the
+                ring its shaft touches, so your shaft diameter belongs in the log.</span></li>
+              <li><span><b>Inner ten counted separately.</b> X, 10 and 9 are kept apart, because a 58 with four X
+                is a different shoot than a 58 without.</span></li>
+              <li><span><b>Ends, not forms.</b> The app can be closed between ends and the session waits for you;
+                a mis-typed end is edited by moving or deleting single arrows.</span></li>
+              <li><span><b>A record you can read back.</b> Every session keeps round, distance, bow, arrows and
+                notes, on one screen.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="assets/img/shot-shooting-540.webp" srcset="assets/img/shot-shooting-540.webp 540w, assets/img/shot-shooting-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Kemankes shooting screen: three spot faces with arrows plotted on them, an end score of 51, an X count and a last-arrow read-out.">
+              <figcaption>The shooting screen, on a phone</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="analysis">
+        <p class="nokta"><i>9</i> The group</p>
+        <div class="canli">
+          <h2>A score says what you shot.<br>The group says what to fix.</h2>
+          <p class="giris">Kemankes keeps accuracy and consistency apart. The centre of your group is where you
+            are actually aiming. The size of the group is how repeatable your form was today. Read them together
+            and a good round teaches you nothing.</p>
+          <div class="izgara izgara-uc">
+            <ol>
+              <li><span><b>Group centre.</b> The mean point of impact of the end, drawn on the face as a gold
+                cross.</span></li>
+              <li><span><b>One sigma ellipse.</b> The true size of the group, not a gut feeling about it.</span></li>
+              <li><span><b>Clicks, not adjectives.</b> The offset is converted to centimetres from your face size
+                and distance, then to clicks of your own sight screw, for elevation and windage.</span></li>
+              <li><span><b>Arrow by arrow.</b> Number your shafts and the one that pulls left shows up as a number,
+                not as a bad day.</span></li>
+              <li><span><b>Fatigue curve.</b> Group size across the ends says when to stop the session.</span></li>
+              <li><span><b>It stays quiet on thin data.</b> Below a readable sample it says so instead of guessing.</span></li>
+            </ol>
+            <div>
+              <div class="diyagram">
+                <svg viewBox="0 0 240 240" role="img" aria-label="Diagram: six arrows grouped above and left of the gold, with the group centre cross and a one sigma ellipse drawn around them.">
+                  <g class="cizgi">
+                    <circle cx="120" cy="120" r="112" fill="var(--h-beyaz)"/>
+                    <circle cx="120" cy="120" r="90" fill="var(--h-siyah)"/>
+                    <circle cx="120" cy="120" r="67" fill="var(--h-mavi)"/>
+                    <circle cx="120" cy="120" r="45" fill="var(--h-kirmizi)"/>
+                    <circle cx="120" cy="120" r="22" fill="var(--h-altin)"/>
+                  </g>
+                  <g class="grup" style="opacity:1">
+                    <ellipse class="grup-elips" cx="104" cy="96" rx="40" ry="26" transform="rotate(-18 104 96)"/>
+                    <path class="grup-merkez" d="M95 96h18M104 87v18"/>
+                  </g>
+                  <g fill="#1b1e1c">
+                    <circle cx="98" cy="90" r="4"/><circle cx="112" cy="94" r="4"/>
+                    <circle cx="101" cy="104" r="4"/><circle cx="118" cy="83" r="4"/>
+                    <circle cx="89" cy="99" r="4"/><circle cx="108" cy="79" r="4"/>
+                  </g>
+                </svg>
+                <div class="kart-tik">
+                  <h3>Sight recommendation</h3>
+                  <dl>
+                    <dt>Group centre</dt><dd>4.2 cm high, 2.6 cm left</dd>
+                    <dt>Group size (1σ)</dt><dd>3.1 cm</dd>
+                    <dt>Face · distance</dt><dd>122 cm · 50 m</dd>
+                    <dt>Sight screw</dt><dd>1/8 inch, ≈1.8 cm / click</dd>
+                    <dt>Elevation</dt><dd>2 clicks up</dd>
+                    <dt>Windage</dt><dd>1 click left</dd>
+                  </dl>
+                  <p class="dipnot">Chase the arrow: move the sight toward the group and the impact comes to you.
+                    In the app the per-click travel comes from your own screw and distance, and every suggestion
+                    shows the numbers behind it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="izgara izgara-iki">
+            <div>
+              <h3 class="alt-baslik">Written out on the session card</h3>
+              <p class="giris">The same arithmetic, on one screen after every session: the score against the
+                maximum, the hit map of each end, the group cross and its ellipse on the face, and the sight line
+                under it. No line on that card is a mood; each one names the number it came from.</p>
+              <p class="giris">Below the analysis, the ends are listed one under the other, so a session that fell
+                away after end eight is visible as what it is: fatigue, not form.</p>
+            </div>
+            <figure class="telefon">
+              <img src="assets/img/shot-summary-540.webp" srcset="assets/img/shot-summary-540.webp 540w, assets/img/shot-summary-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Session summary screen: 447 of 720 at 70 metres, the hit map on the target face with a group-centre cross and a one sigma ellipse, and an end-by-end bar chart.">
+              <figcaption>Session summary: hit map, group centre, end by end</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="rounds">
+        <p class="nokta"><i class="x">X</i> The round</p>
+        <div class="canli">
+          <h2>Thirty rounds you can actually shoot.</h2>
+          <p class="giris">Pick a recognised round and the app knows the distance, the number of ends, the face
+            and the maximum. Or drop the format and just shoot.</p>
+          <div class="izgara izgara-iki">
+            <div>
+              <ul class="chipler">
+                <li class="onemli">WA 720 · 70 m</li><li>WA 60 m</li><li class="onemli">WA 50 m</li>
+                <li>18 m indoor · full face</li><li>18 m · 3-spot vertical</li><li>18 m · triple</li>
+                <li>25 m indoor</li><li class="onemli">Vegas 300</li><li>WA field</li><li>NFAA field</li>
+                <li>Free practice</li><li>Arrow counter</li>
+              </ul>
+              <div class="saat">
+                <p class="saat-bas"><span>10 s prepare</span><span>120 s to shoot</span><span>whistle 1-2-3</span></p>
+                <div class="fazlar" aria-hidden="true">
+                  <span class="f-hazirlik"></span><span class="f-atis"></span><span class="f-donus"></span>
+                </div>
+                <p class="saat-not">The built-in timer runs the World Archery windows: ten seconds to prepare, 120 or
+                  240 seconds to loose, a high-contrast phase colour you can read from across the line, whistle
+                  signals, and a screen that stays awake in the sun.</p>
+              </div>
+            </div>
+            <figure class="telefon">
+              <img src="assets/img/shot-timer-540.webp" srcset="assets/img/shot-timer-540.webp 540w, assets/img/shot-timer-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Shooting timer full screen in the yellow last-30-seconds phase: 25 seconds on the clock, the round and end number, and reset and pause controls.">
+              <figcaption>The shooting timer: green to shoot, yellow in the last 30 seconds</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="kit">
+        <p class="nokta"><i>10</i> The kit</p>
+        <div class="canli">
+          <h2>Every shaft has a number.</h2>
+          <p class="giris">Equipment is the other half of the score, so it is logged like data, not as notes.
+            Bows carry type, draw weight and draw length. Arrow sets carry spine, shaft diameter, length and
+            fletching, and the diameter is what settles a borderline arrow.</p>
+          <div class="izgara izgara-iki ters">
+            <ol>
+              <li><span><b>Five bow types.</b> Olympic recurve, compound, barebow, traditional and longbow,
+                including the Turkish traditional bow.</span></li>
+              <li><span><b>Numbered arrows.</b> Shoot a marked set and the summary tells you which shaft drifts
+                from the group.</span></li>
+              <li><span><b>Sight mark table.</b> A mark per distance, with a straight-line estimate between the
+                ones you measured, clearly marked as an estimate.</span></li>
+              <li><span><b>Setup comparison.</b> Compare group size across rests, pluckers, clickers or arrow
+                sets, and see what actually moved the group.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="assets/img/shot-arrows-540.webp" srcset="assets/img/shot-arrows-540.webp 540w, assets/img/shot-arrows-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Session summary opened to the by-arrow card: each numbered shaft's distance from the group centre, an end-by-end score chart and a sight recommendation of three ticks down and three left.">
+              <figcaption>Numbered shafts: the one that drifts is named, not felt</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="progress">
+        <p class="nokta"><i>9</i> The climb</p>
+        <div class="canli">
+          <h2>Progress, separated from noise.</h2>
+          <p class="giris">One good round is weather. Kemankes shows the trend and its margin, so a Tuesday does
+            not look like a breakthrough and a plateau does not look like failure.</p>
+          <div class="izgara izgara-iki">
+            <ol>
+              <li><span><b>Average arrow trend</b> over your last sessions, filtered by round.</span></li>
+              <li><span><b>Ring distribution</b> end by end, and how it shifts as the session goes on.</span></li>
+              <li><span><b>Personal bests</b> per format, marked in gold when you beat one.</span></li>
+              <li><span><b>Weekly arrow goal</b> that fills on the home screen, with a widget for the phone.</span></li>
+              <li><span><b>Shareable cards</b> of a session: target, score, round, date. No watermark chase.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="assets/img/shot-year-540.webp" srcset="assets/img/shot-year-540.webp 540w, assets/img/shot-year-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Year in review screen: 1,347 arrows, 26 sessions, a month-by-month arrow chart, the best session, active weeks and the X and ten count.">
+              <figcaption>Year in review: the season, not the mood</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="data">
+        <p class="nokta"><i>10</i> Yours</p>
+        <div class="canli">
+          <h2>The log lives in your phone.</h2>
+          <p class="giris">Kemankes is local first. Nothing is locked behind an account, the range does not need
+            signal, and your training history is not the product.</p>
+          <div class="izgara izgara-iki ters">
+            <ol>
+              <li><span><b>No account to shoot.</b> Open it, pick a round, shoot, close it.</span></li>
+              <li><span><b>No ads, no ad SDK, no data broker.</b> Nothing about your shooting is sold.</span></li>
+              <li><span><b>Your files.</b> Export everything as JSON or CSV, import a backup back in with a preview
+                before it lands.</span></li>
+              <li><span><b>Coach connection, optional.</b> Invite a coach and choose field by field what they see.
+                One tap ends it; the athlete is never the paying side.</span></li>
+              <li><span><b>Read the whole policy.</b> <a href="https://yusufgunay-esq.github.io/kemankes-site/privacy.html">Privacy policy</a>
+                and <a href="https://yusufgunay-esq.github.io/kemankes-site/hesap-silme.html">account and data deletion</a>,
+                in plain Turkish and English.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="assets/img/shot-today-540.webp" srcset="assets/img/shot-today-540.webp 540w, assets/img/shot-today-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Today screen: a 1,000-arrow weekly ring, personal best cards for WA 70 m and WA 60 m, today's setup and a session history list.">
+              <figcaption>Today: the week's arrows, personal bests, history</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="kapan canli" id="get">
+        <h2>Six arrows. One number you can act on.</h2>
+        <ul class="puanlar">
+          <li><b>58</b><span>of 60</span></li>
+          <li><b>9.7</b><span>average arrow</span></li>
+          <li><b>1</b><span>X</span></li>
+          <li><b>3.1 cm</b><span>group, 1σ</span></li>
+        </ul>
+        <p>Kemankes is in closed testing on Android. There is no waiting-list form and no countdown: write two
+          lines to <a href="mailto:yusuf@gunaystudio.com?subject=Kemankes%20closed%20test" style="color:#F7F3EA">yusuf@gunaystudio.com</a>
+          — how you shoot, what you want to fix — and you get the link to join. Then tell us what broke.</p>
+        <div class="cta-sira">
+          <a class="dugme" href="mailto:yusuf@gunaystudio.com?subject=Kemankes%20closed%20test">Ask for a test seat</a>
+          <a class="dugme dugme-ince" href="tr/" hreflang="tr">Türkçe sayfa</a>
+        </div>
+        <ul class="fiyat-liste">
+          <li><b>Free, and it stays free:</b> scoring, the thirty rounds, history, basic statistics, JSON and CSV
+            export, the shooting timer, the arrow counter.</li>
+          <li><b>Kemankeş Plus</b> — <b>$14.99</b> a year or <b>₺349</b>, 14-day trial, lifetime option: the deep
+            coach, cloud sync, long-range statistics, custom share cards.</li>
+          <li><b>Coaches pay, athletes don't:</b> a coach plan opens the coach features for every athlete attached
+            to it. Prices shown in the app, billed by Google Play.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="sss">
+    <div class="icerik">
+      <h2>Questions archers ask</h2>
+      <details open>
+        <summary>What does it cost?</summary>
+        <p>Shooting and logging are free: scoring, the rounds, history, basic statistics, export, the shooting
+          timer and the arrow counter. The optional Kemankeş Plus subscription is $14.99 a year (₺349) with a
+          14-day trial, plus a one-time lifetime option. Coach plans are priced per coach, never per athlete.
+          Prices are shown in the app and payment runs through Google Play.</p>
+      </details>
+      <details>
+        <summary>Does it work without an account or internet?</summary>
+        <p>Yes. You can shoot and log your first session without creating anything, and it works on ranges with
+          no signal. Sessions are stored on the device. An account is only used if you choose cloud sync or a
+          coach connection.</p>
+      </details>
+      <details>
+        <summary>How is the sight click suggestion calculated?</summary>
+        <p>Kemankes takes the mean point of impact of the end, measures its offset from the centre of the gold in
+          centimetres using your face size and distance, then divides by the travel of one turn of your own sight
+          screw — a 1/8-inch screw at 50 metres is about 1.8 cm per click. Elevation and windage come out in
+          clicks, with the numbers behind them shown. On too few arrows it stays quiet instead of guessing.</p>
+      </details>
+      <details>
+        <summary>Recurve, compound, traditional?</summary>
+        <p>All of them: Olympic recurve, compound, barebow, traditional and longbow, including the Turkish
+          traditional bow. Round formats cover World Archery target and field, Vegas and NFAA.</p>
+      </details>
+      <details>
+        <summary>Where is my training data?</summary>
+        <p>On your phone. There is no advertising SDK, no ad pixel and no data broker in the app. Export every
+          session as JSON or CSV whenever you like. If you connect a coach, you choose field by field what is
+          shared, and one tap ends the connection.</p>
+      </details>
+      <details>
+        <summary>Is there an iPhone version?</summary>
+        <p>No. Android 7.0 and newer only, in English and Turkish, with light and dark themes. There is no iOS
+          version and none is promised here.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <div class="icerik alt-izgara">
+    <div>
+      <a class="mark" href="./" aria-label="Kemankes, home">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M252 216 L372 216 L372 436 L296 512 L372 588 L372 808 L252 808 L280 780 L280 244 Z" fill="currentColor"/><path d="M656 216 L756 216 C748 340 656 436 536 512 C656 588 748 684 756 808 L656 808 C644 696 560 596 420 512 C560 428 644 328 656 216 Z" fill="currentColor"/><path d="M364 464 L412 512 L364 560 L316 512 Z" fill="#C6A468"/></svg>
+        Kemankes
+      </a>
+      <p style="max-width:44ch">A quiet scoring journal and analysis companion for archers. Made by
+        <a href="https://github.com/yusufgunay-esq">Yusuf Günay</a>.</p>
+    </div>
+    <ul>
+      <li><a href="https://yusufgunay-esq.github.io/kemankes-site/privacy.html">Privacy policy</a></li>
+      <li><a href="https://yusufgunay-esq.github.io/kemankes-site/hesap-silme.html">Delete account and data</a></li>
+      <li><a href="mailto:yusuf@gunaystudio.com?subject=Kemankes">yusuf@gunaystudio.com</a></li>
+    </ul>
+    <ul>
+      <li><a href="tr/" hreflang="tr" lang="tr">Türkçe sayfa</a></li>
+      <li><a href="https://github.com/yusufgunay-esq/kemankes-web">This site on GitHub</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
+    </ul>
+    <p class="uyari">World Archery, NFAA and other federation names are used only to describe target faces and
+      scoring rules. Kemankes is an independent training tool and is not affiliated with or endorsed by
+      World Archery. © 2026 Yusuf Günay.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

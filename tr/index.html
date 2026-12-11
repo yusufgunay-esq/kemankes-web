@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemankeş · Okçuluk skor defteri ve grup analizi</title>
+<meta name="description" content="Android için sakin bir okçuluk skor defteri. Her oku işle, grup merkezini ve tık hesabını gör, otuz roundu puanla. Hesap yok, reklam yok.">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://yusufgunay-esq.github.io/kemankes-web/tr/">
+<link rel="alternate" hreflang="en" href="https://yusufgunay-esq.github.io/kemankes-web/">
+<link rel="alternate" hreflang="tr" href="https://yusufgunay-esq.github.io/kemankes-web/tr/">
+<link rel="alternate" hreflang="x-default" href="https://yusufgunay-esq.github.io/kemankes-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kemankeş">
+<meta property="og:title" content="Kemankeş · Skoru herkes yazar, grubu Kemankeş okur">
+<meta property="og:description" content="Her oku hedef yüzüne işleyen, grup merkezini bulan ve nişangâhını kaç tık oynatacağını söyleyen okçuluk skor defteri. Hesap yok, reklam yok. Kapalı testte.">
+<meta property="og:url" content="https://yusufgunay-esq.github.io/kemankes-web/tr/">
+<meta property="og:image" content="https://yusufgunay-esq.github.io/kemankes-web/assets/img/og-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kemankeş: altı oku altına yakın toplanmış World Archery hedef yüzü, altın grup merkezi artısı ve nişangâh tık satırı.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kemankeş · Skoru herkes yazar, grubu Kemankeş okur">
+<meta name="twitter:description" content="Android için okçuluk puanlama ve grup analizi. Sitedeki hedefe dokun, grubunu okusun.">
+<meta name="twitter:image" content="https://yusufgunay-esq.github.io/kemankes-web/assets/img/og-tr.png">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yusufgunay-esq.github.io/kemankes-web/#website",
+      "url": "https://yusufgunay-esq.github.io/kemankes-web/tr/",
+      "name": "Kemankeş",
+      "inLanguage": ["tr", "en"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Kemankeş",
+      "alternateName": "Kemankes",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Android 7.0 ve üzeri",
+      "url": "https://yusufgunay-esq.github.io/kemankes-web/tr/",
+      "description": "Kemankeş, Android için bir okçuluk skor defteri ve antrenman günlüğüdür. Oklar World Archery hedef yüzüne dokunarak puanlanır; çizgi kuralı ve ok sapı çapı hesaba katılır. Grup merkezi, bir sigma grup elipsi ve okçunun kendi nişangâh vidasına göre tık cinsinden nişangâh önerisi hesaplar. Yayları, ok setlerini ve numaralı okları izler, her seansı cihazda tutar.",
+      "softwareVersion": "1.0",
+      "sameAs": [
+        "https://github.com/yusufgunay-esq/kemankes-web",
+        "https://yusufgunay-esq.github.io/kemankes-site/privacy.html"
+      ],
+      "author": { "@type": "Person", "name": "Yusuf Günay", "url": "https://github.com/yusufgunay-esq" },
+      "featureList": [
+        "World Archery hedef yüzüne dokunarak puanlama, çizgi kuralı ve iç 10 / X sayımı",
+        "Halka sınırında ok sapı çapının dikkate alınması",
+        "Grup merkezi, 1 sigma grup elipsi ve tık cinsinden nişangâh önerisi",
+        "Otuz standart round: World Archery 70 m, 60 m, 50 m, 18 m ve 25 m salon, Vegas 300, WA arazi, NFAA arazi",
+        "Serbest atış ve puansız ok sayacı",
+        "World Archery atış saati: hazırlık fazı, 120 veya 240 saniyelik atış penceresi, düdük sinyalleri",
+        "Yay profilleri, ok seti özellikleri, numaralı ok sapması, ara değerli nişangâh tablosu",
+        "Ortalama ok eğilimi, halka dağılımı, grup boyutu eğilimi ve kişisel rekorlar",
+        "Yerel öncelikli: hesap gerekmez, JSON ve CSV dışa ve içe aktarma",
+        "Yalnız okçunun seçtiği alanları paylaşan isteğe bağlı antrenör bağlantısı"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Kullanımı ücretsiz: puanlama, roundlar, geçmiş, temel istatistik, dışa aktarma, atış saati ve ilk nişangâh okuması. İsteğe bağlı Kemankeş Artı aboneliği ve ücretli antrenör planları, ödemesi Google Play üzerinden."
+      },
+      "publisher": { "@type": "Organization", "name": "Yusuf Günay", "email": "yusuf@gunaystudio.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kemankeş ne kadar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Atış ve kayıt ücretsizdir: puanlama, otuz round, geçmiş, temel istatistik, JSON ve CSV dışa aktarma, atış saati ve ok sayacı. İsteğe bağlı Kemankeş Artı aboneliği yılda 349 lira ya da 14,99 dolar, 14 gün ücretsiz denemeli; bir de tek seferlik ömür boyu seçeneği var. Antrenör planları sporcu başına değil antrenör başına fiyatlanır. Fiyatlar uygulamada görünür, ödemeyi Google Play alır." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hesap ya da internet olmadan çalışır mı?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Evet. Hiçbir şey oluşturmadan ilk seansını atıp kaydedebilirsin ve uygulama sinyal çekmeyen sahalarda çalışır. Seanslar cihazda tutulur. Hesap yalnız bulut eşitlemesini ya da antrenör bağlantısını seçersen kullanılır." }
+        },
+        {
+          "@type": "Question",
+          "name": "Nişangâh tık önerisi nasıl hesaplanır?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kemankeş dizinin ortalama isabet noktasını alır, altının merkezine göre sapmasını yüz ölçüsü ve mesafeyle santimetreye çevirir. Sonra bunu kendi nişangâh vidanın bir turdaki kaymasına böler; 50 metrede 1/8 inç vida tık başına yaklaşık 1,8 santimetredir. Yükseliş ve rüzgâr tık olarak çıkar, arkasındaki sayılar gösterilir. Ok sayısı okumaya yetmiyorsa tahmin etmek yerine susar." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi yayları ve stilleri destekler?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Olimpik recurve, makaralı, barebow, geleneksel ve longbow; geleneksel Türk yayı dahil. Yay profilleri libre ve çekiş boyu tutar; ok setleri spine, sap çapı, boy ve tüy kaydeder, sap çapı halka sınırı kuralına girer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Antrenman verim nerede?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Telefonunda. Uygulamada reklam SDK'sı, reklam pikseli ya da veri simsarı yok. Her seansı istediğin an JSON ya da CSV olarak dışa aktarabilirsin. Antrenör bağlarsan neyin paylaşılacağını alan alan sen seçersin ve tek dokunuşla bağlantı biter." }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhone sürümü var mı?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yok. Kemankeş bugün yalnız Android 7.0 ve üzerinde, Türkçe ve İngilizce, açık ve koyu temayla çalışır. iOS sürümü yoktur ve bu sayfada sözü verilmez." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="atla" href="#ana-icerik">İçeriğe geç</a>
+
+<header class="bar">
+  <div class="icerik bar-ic">
+    <a class="mark" href="../" aria-label="Kemankeş, ana sayfa">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M252 216 L372 216 L372 436 L296 512 L372 588 L372 808 L252 808 L280 780 L280 244 Z" fill="currentColor"/><path d="M656 216 L756 216 C748 340 656 436 536 512 C656 588 748 684 756 808 L656 808 C644 696 560 596 420 512 C560 428 644 328 656 216 Z" fill="currentColor"/><path d="M364 464 L412 512 L364 560 L316 512 Z" fill="#C6A468"/></svg>
+      Kemankeş
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#puanlama">Puanlama</a>
+      <a href="#analiz">Analiz</a>
+      <a href="#roundlar">Roundlar</a>
+      <a href="#ekipman">Ekipman</a>
+      <a href="#verin">Verin</a>
+    </nav>
+    <div class="bar-sag">
+      <a class="dil" href="../" hreflang="en" lang="en">English</a>
+      <a class="dugme dugme-kucuk" href="#katil">Teste katıl</a>
+    </div>
+  </div>
+</header>
+
+<main id="ana-icerik">
+
+  <section class="hero">
+    <div class="icerik hero-izgara">
+      <div>
+        <p class="ust-etik">Okçuluk skor defteri · Android · kapalı test</p>
+        <h1>Skoru herkes yazar. Grubu Kemankeş okur.</h1>
+        <p class="lede">Kemankeş her oku hedef yüzüne işler, grubunun merkezini bulur ve nişangâhını kaç tık
+          oynatacağını söyler. Atış çizgisinde sakin bir skor defteri: başlamak için hesap gerekmez, reklam
+          yoktur ve saha interneti çekmediğinde de çalışır.</p>
+        <div class="cta-sira">
+          <a class="dugme" href="#katil">Kapalı teste katıl</a>
+          <a class="dugme dugme-ince" href="#analiz">Ne okuduğunu gör</a>
+        </div>
+        <ul class="kurlar">
+          <li>Android 7.0 ve üzeri</li>
+          <li>Türkçe ve İngilizce</li>
+          <li>Açık ve koyu tema</li>
+          <li>Reklam yok, veri satışı yok</li>
+        </ul>
+      </div>
+
+      <figure class="menzil">
+        <div class="menzil-bas">
+          <span>50 m · 122 cm yüz</span>
+          <button class="sifirla" type="button" hidden>Sıfırla</button>
+          <span class="ozet" aria-hidden="true"><span data-skor>—</span> <span data-ozet>/ 60 · X 0 · 10 0 · 9 0</span></span>
+        </div>
+        <div class="hedef-kutu">
+          <svg class="hedef" viewBox="0 0 400 400" tabindex="0" role="application" aria-describedby="menzil-ipucu">
+            <g class="cizgi">
+              <circle cx="200" cy="200" r="200" fill="var(--h-beyaz)"/>
+              <circle cx="200" cy="200" r="180" fill="var(--h-beyaz)"/>
+              <circle cx="200" cy="200" r="160" fill="var(--h-siyah)"/>
+              <circle cx="200" cy="200" r="140" fill="var(--h-siyah)"/>
+              <circle cx="200" cy="200" r="120" fill="var(--h-mavi)"/>
+              <circle cx="200" cy="200" r="100" fill="var(--h-mavi)"/>
+              <circle cx="200" cy="200" r="80" fill="var(--h-kirmizi)"/>
+              <circle cx="200" cy="200" r="60" fill="var(--h-kirmizi)"/>
+              <circle cx="200" cy="200" r="40" fill="var(--h-altin)"/>
+              <circle cx="200" cy="200" r="20" fill="var(--h-altin)"/>
+              <circle cx="200" cy="200" r="10" fill="none"/>
+            </g>
+            <g class="grup">
+              <ellipse class="grup-elips" cx="200" cy="200" rx="34" ry="22"/>
+              <path class="grup-merkez" d="M191 200h18M200 191v18"/>
+            </g>
+            <g class="oklar"></g>
+            <circle class="nisangah" cx="200" cy="200" r="9"/>
+          </svg>
+        </div>
+        <figcaption class="menzil-alt">
+          <p class="hukum" data-hukum aria-live="polite">Ok atmak için hedefe dokun. Altı ok bir dizi eder.</p>
+          <p class="ipucu" id="menzil-ipucu">Uygulamanın puanladığı gibi puanlanır: sapının değdiği halka sayılır,
+            iç on X olur. Klavye — <span class="tuslar">↑ ↓ ← →</span> nişan,
+            <span class="tuslar">Enter</span> at, <span class="tuslar">R</span> sıfırla.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="diziler">
+    <div class="icerik">
+
+      <section class="bolum" id="puanlama">
+        <p class="nokta"><i>10</i> Çizgi</p>
+        <div class="canli">
+          <h2>Okun düştüğü yere dokun.</h2>
+          <p class="giris">Hedef yüzünün kendisi giriştir. Dokunduğun yer, okun ucunun gittiği yerdir; parmağının
+            altında milimetrik yerleşim için bir büyüteç açılır. Acele ediyorsan tuş takımı bir diziyi saniyeler
+            içinde yazar.</p>
+          <div class="izgara izgara-iki">
+            <ol>
+              <li><span><b>World Archery puanlaması, çizgi kuralıyla.</b> Çizgiye oturan ok, sapının değdiği
+                halkadan puan alır; bu yüzden sap çapın deftere girer.</span></li>
+              <li><span><b>İç on ayrı sayılır.</b> X, 10 ve 9 ayrı tutulur; dört X'li 58 ile X'siz 58 aynı atış
+                değildir.</span></li>
+              <li><span><b>Form değil dizi.</b> Uygulama diziler arasında kapansa seans seni bekler; yanlış girilen
+                dizi, okları taşıyarak ya da silerek düzeltilir.</span></li>
+              <li><span><b>Geri okunabilen kayıt.</b> Her seansın roundu, mesafesi, yayı, okları ve notu tek
+                ekranda.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-shooting-540.webp" srcset="../assets/img/tr-shot-shooting-540.webp 540w, ../assets/img/tr-shot-shooting-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Kemankeş atış ekranı: altına işlenmiş oklarla World Archery hedef yüzü ve kırmızı bir dizi özeti kartı.">
+              <figcaption>Atış ekranı, telefonda</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="analiz">
+        <p class="nokta"><i>9</i> Grup</p>
+        <div class="canli">
+          <h2>Skor ne attığını söyler.<br>Grup neyi düzelteceğini.</h2>
+          <p class="giris">Kemankeş isabet ile tutarlılığı ayrı tutar. Grubunun merkezi gerçekte nereye nişan
+            aldığındır; grubun büyüklüğü bugün formunun ne kadar tekrarlanabilir olduğudur. İkisini karıştırırsan
+            iyi bir round sana hiçbir şey öğretmez.</p>
+          <div class="izgara izgara-uc">
+            <ol>
+              <li><span><b>Grup merkezi.</b> Dizinin ortalama isabet noktası, hedefte altın bir artı olarak.</span></li>
+              <li><span><b>Bir sigma elipsi.</b> Grubun gerçek boyutu; hakkındaki his değil.</span></li>
+              <li><span><b>Tık, sıfat değil.</b> Sapma, yüz ölçüsü ve mesafeden santimetreye, oradan kendi
+                nişangâh vidanın tıklarına çevrilir; yükseliş ve rüzgâr ayrı ayrı.</span></li>
+              <li><span><b>Ok ok.</b> Oklarını numarala; sola kaçan sap bir sayı olarak görünür, kötü bir gün
+                olarak değil.</span></li>
+              <li><span><b>Yorgunluk eğrisi.</b> Diziler boyunca grup boyutu, seansı ne zaman bitireceğini
+                söyler.</span></li>
+              <li><span><b>Az veride susar.</b> Okunabilir örnek dolmadan tahmin etmez, bunu açıkça söyler.</span></li>
+            </ol>
+            <div>
+              <div class="diyagram">
+                <svg viewBox="0 0 240 240" role="img" aria-label="Şema: altının yukarısında ve solunda toplanmış altı ok, grup merkezi artısı ve okların çevresine çizilmiş bir sigma elipsi.">
+                  <g class="cizgi">
+                    <circle cx="120" cy="120" r="112" fill="var(--h-beyaz)"/>
+                    <circle cx="120" cy="120" r="90" fill="var(--h-siyah)"/>
+                    <circle cx="120" cy="120" r="67" fill="var(--h-mavi)"/>
+                    <circle cx="120" cy="120" r="45" fill="var(--h-kirmizi)"/>
+                    <circle cx="120" cy="120" r="22" fill="var(--h-altin)"/>
+                  </g>
+                  <g class="grup" style="opacity:1">
+                    <ellipse class="grup-elips" cx="104" cy="96" rx="40" ry="26" transform="rotate(-18 104 96)"/>
+                    <path class="grup-merkez" d="M95 96h18M104 87v18"/>
+                  </g>
+                  <g fill="#1b1e1c">
+                    <circle cx="98" cy="90" r="4"/><circle cx="112" cy="94" r="4"/>
+                    <circle cx="101" cy="104" r="4"/><circle cx="118" cy="83" r="4"/>
+                    <circle cx="89" cy="99" r="4"/><circle cx="108" cy="79" r="4"/>
+                  </g>
+                </svg>
+                <div class="kart-tik">
+                  <h3>Nişangâh önerisi</h3>
+                  <dl>
+                    <dt>Grup merkezi</dt><dd>4,2 cm yukarıda, 2,6 cm solda</dd>
+                    <dt>Grup boyutu (1σ)</dt><dd>3,1 cm</dd>
+                    <dt>Yüz · mesafe</dt><dd>122 cm · 50 m</dd>
+                    <dt>Nişangâh vidası</dt><dd>1/8 inç, ≈1,8 cm / tık</dd>
+                    <dt>Yükseliş</dt><dd>2 tık yukarı</dd>
+                    <dt>Rüzgâr</dt><dd>1 tık sol</dd>
+                  </dl>
+                  <p class="dipnot">Oku kovala: nişangâhı gruba doğru oynat, isabet sana gelir. Uygulamada tık
+                    başına kayma kendi vidan ve mesafenden hesaplanır; her öneri arkasındaki sayıları gösterir.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="izgara izgara-iki">
+            <div>
+              <h3 class="alt-baslik">Seans kartında dökülür</h3>
+              <p class="giris">Aynı hesap her seansın ardından tek ekranda durur: maksimuma karşı skor, her
+                dizinin isabet haritası, yüzde grup artısı ve elipsi, altında nişangâh satırı. O karttaki hiçbir
+                satır bir his değildir; her biri geldiği sayıyı yazar.</p>
+              <p class="giris">Analizin altında diziler alt alta sıralanır; sekizinci diziden sonra düşen bir
+                seans da neyse o görünür: form değil, yorgunluk.</p>
+            </div>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-summary-540.webp" srcset="../assets/img/tr-shot-summary-540.webp 540w, ../assets/img/tr-shot-summary-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Seans özeti ekranı: 720 üzerinden 617 skor, isabet haritalı hedef ve altın grup merkezi artısı, dizi dizi sütun grafiği.">
+              <figcaption>Seans özeti: isabet haritası, grup merkezi, dizi dizi</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="roundlar">
+        <p class="nokta"><i class="x">X</i> Round</p>
+        <div class="canli">
+          <h2>Gerçekten atabileceğin otuz round.</h2>
+          <p class="giris">Tanınmış bir round seç; uygulama mesafeyi, dizi sayısını, yüzü ve maksimumu bilir. Ya da
+            formatı bırak, yalnız at.</p>
+          <div class="izgara izgara-iki">
+            <div>
+              <ul class="chipler">
+                <li class="onemli">WA 720 · 70 m</li><li>WA 60 m</li><li class="onemli">WA 50 m</li>
+                <li>18 m salon · tam yüz</li><li>18 m · dikey üçlü</li><li>18 m · üçlü</li>
+                <li>25 m salon</li><li class="onemli">Vegas 300</li><li>WA arazi</li><li>NFAA arazi</li>
+                <li>Serbest atış</li><li>Ok sayacı</li>
+              </ul>
+              <div class="saat">
+                <p class="saat-bas"><span>10 sn hazırlık</span><span>120 sn atış</span><span>düdük 1-2-3</span></p>
+                <div class="fazlar" aria-hidden="true">
+                  <span class="f-hazirlik"></span><span class="f-atis"></span><span class="f-donus"></span>
+                </div>
+                <p class="saat-not">Yerleşik saat World Archery pencerelerini işletir: on saniye hazırlık, atış için 120
+                  ya da 240 saniye, çizginin öbür ucundan okunacak yüksek kontrastlı faz rengi, düdük sinyalleri ve
+                  güneşte sönmeyen bir ekran.</p>
+              </div>
+            </div>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-round-540.webp" srcset="../assets/img/tr-shot-round-540.webp 540w, ../assets/img/tr-shot-round-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Yeni seans ekranı: WA 70 m, WA 50 m, WA 60 m ve 18 metre salon için round kartları; yay ve mesafe alanları.">
+              <figcaption>Yeni seans: round, yay, mesafe, tek dokunuş</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="ekipman">
+        <p class="nokta"><i>10</i> Takım</p>
+        <div class="canli">
+          <h2>Her okun bir numarası var.</h2>
+          <p class="giris">Ekipman skorun öbür yarısıdır, o yüzden not gibi değil veri gibi tutulur. Yaylar tür,
+            libre ve çekiş boyu taşır. Ok setleri spine, sap çapı, boy ve tüy taşır; sınırda kalan oku çap
+            belirler.</p>
+          <div class="izgara izgara-iki ters">
+            <ol>
+              <li><span><b>Beş yay türü.</b> Olimpik recurve, makaralı, barebow, geleneksel ve longbow; geleneksel
+                Türk yayı dahil.</span></li>
+              <li><span><b>Numaralı oklar.</b> İşaretli bir set at; özet hangi sapın gruptan koptuğunu
+                söyler.</span></li>
+              <li><span><b>Nişangâh tablosu.</b> Her mesafe için bir ayar; ölçmediğin mesafelerde doğrusal tahmin,
+                tahmin olduğu açıkça işaretli.</span></li>
+              <li><span><b>Kurulum karşılaştırması.</b> Dayak, plucker, clicker ya da ok setleri arasında grup
+                boyutunu karşılaştır; grubu gerçekte neyin oynattığını gör.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-kit-540.webp" srcset="../assets/img/tr-shot-kit-540.webp 540w, ../assets/img/tr-shot-kit-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Ekipman ekranı: bir olimpik yay ve bir longbow kartı, spine, çap ve boy taşıyan ok seti kartı.">
+              <figcaption>Yaylar, ok setleri, nişangâh ayarları</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="ilerleme">
+        <p class="nokta"><i>9</i> Tırmanış</p>
+        <div class="canli">
+          <h2>İlerleme, gürültüden ayrı.</h2>
+          <p class="giris">Tek iyi bir round havadır. Kemankeş eğilimi ve hata payını birlikte gösterir; bir salı
+            günü atılım gibi, bir plato çöküş gibi görünmez.</p>
+          <div class="izgara izgara-iki">
+            <ol>
+              <li><span><b>Ortalama ok eğilimi</b> son seanslarında, rounda göre süzülmüş.</span></li>
+              <li><span><b>Halka dağılımı</b> dizi dizi; seans ilerledikçe nasıl kaydığı.</span></li>
+              <li><span><b>Kişisel rekorlar</b> format başına; kırdığında altınla işaretlenir.</span></li>
+              <li><span><b>Haftalık ok hedefi</b> ana ekranda dolar; telefon için widget'ı var.</span></li>
+              <li><span><b>Paylaşım kartları</b>: hedef, skor, round, tarih. Damga peşinde koşmadan.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-stats-540.webp" srcset="../assets/img/tr-shot-stats-540.webp 540w, ../assets/img/tr-shot-stats-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="İstatistik ekranı: WA 70 m, WA 60 m ve WA 50 m kişisel rekor kartları ve son seansların ortalama ok çizgi grafiği.">
+              <figcaption>Kişisel rekorlar ve ortalama ok eğilimi</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bolum" id="verin">
+        <p class="nokta"><i>10</i> Senin</p>
+        <div class="canli">
+          <h2>Defter telefonunda kalır.</h2>
+          <p class="giris">Kemankeş yerel önceliklidir. Hiçbir şey hesap arkasına kilitlenmez, saha sinyal istemez,
+            antrenman geçmişin ürün değildir.</p>
+          <div class="izgara izgara-iki ters">
+            <ol>
+              <li><span><b>Atmak için hesap yok.</b> Aç, round seç, at, kapat.</span></li>
+              <li><span><b>Reklam yok, reklam SDK'sı yok, veri simsarı yok.</b> Atışlarınla ilgili hiçbir şey
+                satılmaz.</span></li>
+              <li><span><b>Dosyalar senin.</b> Her şeyi JSON ya da CSV olarak dışa aktar; yedeği geri yüklerken
+                önce önizleme gör.</span></li>
+              <li><span><b>Antrenör bağlantısı isteğe bağlı.</b> Antrenörünü davet et, neyi göreceğini alan alan
+                seç. Tek dokunuşla biter; ödeyen taraf hiçbir zaman sporcu olmaz.</span></li>
+              <li><span><b>Politikanın tamamı açık.</b> <a href="https://yusufgunay-esq.github.io/kemankes-site/privacy.html">Gizlilik politikası</a>
+                ve <a href="https://yusufgunay-esq.github.io/kemankes-site/hesap-silme.html">hesap ve veri silme</a>,
+                sade Türkçe ve İngilizce.</span></li>
+            </ol>
+            <figure class="telefon">
+              <img src="../assets/img/tr-shot-today-540.webp" srcset="../assets/img/tr-shot-today-540.webp 540w, ../assets/img/tr-shot-today-1080.webp 1080w" sizes="(min-width: 900px) 300px, 84vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Bugün ekranı: 1000 ok haftalık halkası, WA 70 m ve WA 60 m kişisel rekor kartları ve seans geçmişi listesi.">
+              <figcaption>Bugün: haftanın okları, rekorlar, geçmiş</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="kapan canli" id="katil">
+        <h2>Altı ok. Üzerine gidebileceğin tek sayı.</h2>
+        <ul class="puanlar">
+          <li><b>58</b><span>/ 60</span></li>
+          <li><b>9,7</b><span>ok ortalaması</span></li>
+          <li><b>1</b><span>X</span></li>
+          <li><b>3,1 cm</b><span>grup, 1σ</span></li>
+        </ul>
+        <p>Kemankeş Android'de kapalı testte. Bekleme listesi formu, geri sayım yok:
+          <a href="mailto:yusuf@gunaystudio.com?subject=Kemankes%20kapali%20test" style="color:#F7F3EA">yusuf@gunaystudio.com</a>
+          adresine iki satır yaz — nasıl attığını, neyi düzeltmek istediğini — katılma bağlantısı gelsin. Sonra
+          neyin bozulduğunu söyle.</p>
+        <div class="cta-sira">
+          <a class="dugme" href="mailto:yusuf@gunaystudio.com?subject=Kemankes%20kapali%20test">Test yeri iste</a>
+          <a class="dugme dugme-ince" href="../" hreflang="en">English page</a>
+        </div>
+        <ul class="fiyat-liste">
+          <li><b>Ücretsiz, öyle kalır:</b> puanlama, otuz round, geçmiş, temel istatistik, JSON ve CSV dışa
+            aktarma, atış saati, ok sayacı.</li>
+          <li><b>Kemankeş Artı</b> — yılda <b>₺349</b> ya da <b>$14.99</b>, 14 gün deneme, ömür boyu seçeneği:
+            derin koç, bulut yedeği, uzun dönem istatistiği, kişiselleştirilmiş paylaşım kartları.</li>
+          <li><b>Antrenör öder, sporcu ödemez:</b> antrenör planı, bağlı her sporcuya antrenör özelliklerini açar.
+            Fiyatlar uygulamada görünür, ödemeyi Google Play alır.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="sss">
+    <div class="icerik">
+      <h2>Okçuların sorduğu sorular</h2>
+      <details open>
+        <summary>Ne kadar?</summary>
+        <p>Atış ve kayıt ücretsizdir: puanlama, roundlar, geçmiş, temel istatistik, dışa aktarma, atış saati ve ok
+          sayacı. İsteğe bağlı Kemankeş Artı aboneliği yılda ₺349 (14,99 $), 14 gün ücretsiz denemeli; bir de tek
+          seferlik ömür boyu seçeneği var. Antrenör planları sporcu başına değil antrenör başına fiyatlanır.
+          Fiyatlar uygulamada görünür, ödemeyi Google Play alır.</p>
+      </details>
+      <details>
+        <summary>Hesap ya da internet olmadan çalışır mı?</summary>
+        <p>Evet. Hiçbir şey oluşturmadan ilk seansını atıp kaydedebilirsin; uygulama sinyal çekmeyen sahalarda
+          çalışır. Seanslar cihazda tutulur. Hesap yalnız bulut eşitlemesini ya da antrenör bağlantısını seçersen
+          kullanılır.</p>
+      </details>
+      <details>
+        <summary>Nişangâh tık önerisi nasıl hesaplanır?</summary>
+        <p>Kemankeş dizinin ortalama isabet noktasını alır, altının merkezine göre sapmasını yüz ölçüsü ve
+          mesafeyle santimetreye çevirir. Sonra bunu kendi nişangâh vidanın bir turdaki kaymasına böler; 50
+          metrede 1/8 inç vida tık başına yaklaşık 1,8 santimetredir. Yükseliş ve rüzgâr tık olarak çıkar,
+          arkasındaki sayılar gösterilir. Ok sayısı okumaya yetmiyorsa tahmin etmek yerine susar.</p>
+      </details>
+      <details>
+        <summary>Recurve, makaralı, geleneksel?</summary>
+        <p>Hepsi: olimpik recurve, makaralı, barebow, geleneksel ve longbow; geleneksel Türk yayı dahil. Round
+          formatları World Archery hedef ve arazi, Vegas ve NFAA'yı kapsar.</p>
+      </details>
+      <details>
+        <summary>Antrenman verim nerede?</summary>
+        <p>Telefonunda. Uygulamada reklam SDK'sı, reklam pikseli ya da veri simsarı yok. Her seansı istediğin an
+          JSON ya da CSV olarak dışa aktarabilirsin. Antrenör bağlarsan neyin paylaşılacağını alan alan sen
+          seçersin ve tek dokunuşla bağlantı biter.</p>
+      </details>
+      <details>
+        <summary>iPhone sürümü var mı?</summary>
+        <p>Yok. Yalnız Android 7.0 ve üzeri, Türkçe ve İngilizce, açık ve koyu temayla. iOS sürümü yoktur ve bu
+          sayfada sözü verilmez.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <div class="icerik alt-izgara">
+    <div>
+      <a class="mark" href="../" aria-label="Kemankeş, ana sayfa">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M252 216 L372 216 L372 436 L296 512 L372 588 L372 808 L252 808 L280 780 L280 244 Z" fill="currentColor"/><path d="M656 216 L756 216 C748 340 656 436 536 512 C656 588 748 684 756 808 L656 808 C644 696 560 596 420 512 C560 428 644 328 656 216 Z" fill="currentColor"/><path d="M364 464 L412 512 L364 560 L316 512 Z" fill="#C6A468"/></svg>
+        Kemankeş
+      </a>
+      <p style="max-width:44ch">Okçular için sakin bir skor defteri ve analiz yoldaşı.
+        <a href="https://github.com/yusufgunay-esq">Yusuf Günay</a> yaptı.</p>
+    </div>
+    <ul>
+      <li><a href="https://yusufgunay-esq.github.io/kemankes-site/privacy.html">Gizlilik politikası</a></li>
+      <li><a href="https://yusufgunay-esq.github.io/kemankes-site/hesap-silme.html">Hesap ve veri silme</a></li>
+      <li><a href="mailto:yusuf@gunaystudio.com?subject=Kemankes">yusuf@gunaystudio.com</a></li>
+    </ul>
+    <ul>
+      <li><a href="../" hreflang="en" lang="en">English page</a></li>
+      <li><a href="https://github.com/yusufgunay-esq/kemankes-web">Site GitHub'da</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+    </ul>
+    <p class="uyari">World Archery, NFAA ve diğer federasyon adları yalnız hedef yüzlerini ve puanlama kurallarını
+      tarif etmek için kullanılır. Kemankeş bağımsız bir antrenman aracıdır; World Archery ile bağlantılı değildir
+      ve onun tarafından onaylanmamıştır. © 2026 Yusuf Günay.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

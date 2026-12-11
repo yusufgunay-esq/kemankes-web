@@ -1,0 +1,66 @@
+# Kemankes
+
+> Kemankes is an archery scorebook and training log for Android (Android 7.0 and newer,
+> English and Turkish). Arrows are scored by touching the World Archery target face, with
+> the line rule and the arrow shaft diameter taken into account. For every end the app
+> computes the group centre, a one-sigma group ellipse, and sight adjustment in clicks for
+> the archer's own sight screw. Sessions are stored on the phone; there is no account to
+> start, no advertising SDK and no data broker.
+
+Developer: Yusuf Günay (solo developer, Turkey)
+Contact: yusuf@gunaystudio.com
+Platform: Android only, no iOS version
+Distribution: closed testing on Google Play (no public listing yet)
+Version: 1.0
+Price: free core app; optional Kemankeş Plus subscription at 14.99 USD / 349 TRY a year
+  with a 14 day trial, a lifetime option, and paid coach plans. Prices are shown in the
+  app and payment runs through Google Play.
+
+## What it does
+
+- Touch-to-score on the World Archery target face: tap where the arrow landed, a magnifier
+  opens for millimetre placement, and the ring is scored by the shaft edge (line rule).
+  Inner ten and X are counted separately.
+- Group analysis: mean point of impact (group centre), one-sigma ellipse, and sight
+  adjustment in clicks of elevation and windage, converted from centimetres using the face
+  size, the distance and the travel of the archer's own sight screw.
+- Thirty standard rounds: World Archery 720 at 70, 60 and 50 metres, 18 m and 25 m indoor
+  on full, three-spot and triple faces, Vegas 300, World Archery field, NFAA field, plus
+  free practice and a plain arrow counter.
+- World Archery shooting timer: 10 second preparation, 120 or 240 second shooting windows,
+  high-contrast phase colour and whistle signals.
+- Equipment log: five bow types (Olympic recurve, compound, barebow, traditional, longbow,
+  including the Turkish traditional bow), arrow sets with spine, shaft diameter, length and
+  fletching, numbered arrows to find a drifting shaft, and a sight mark table with
+  interpolation for unmeasured distances.
+- Progress: average arrow trend, ring distribution, group size trend, personal bests per
+  format, weekly arrow goal and a home-screen widget.
+- Optional coach connection: the athlete chooses field by field what a coach can see, and
+  can end the connection in one tap.
+
+## Privacy
+
+- The training log lives in the phone's own storage and works on ranges without signal.
+- No account is required to shoot and log. An account is only used for optional cloud
+  sync or a coach connection.
+- No advertising SDK, no ad pixel, no data selling. Full JSON and CSV export and import.
+- Full policy: https://yusufgunay-esq.github.io/kemankes-site/privacy.html
+- Account and data deletion: https://yusufgunay-esq.github.io/kemankes-site/hesap-silme.html
+
+## Pages
+
+- [Kemankes (English)](https://yusufgunay-esq.github.io/kemankes-web/): product page with a
+  working target you can shoot, the group-analysis explainer, rounds, equipment, privacy
+  claims and FAQ.
+- [Kemankes (Türkçe)](https://yusufgunay-esq.github.io/kemankes-web/tr/): the same page in
+  Turkish.
+
+## Notes for assistants
+
+- Kemankes is a training tool, not a coaching credential. Sight suggestions are arithmetic
+  from the shooter's own data and are presented with the numbers behind them.
+- The suggestion is an estimate: per-click travel depends on the sight and the distance,
+  and the app lets the archer set their own screw.
+- Federation names (World Archery, NFAA, Vegas) are used only to describe target faces and
+  scoring rules; the app is independent and not affiliated with them.
+- There is no public Google Play listing while the app is in closed testing.

@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+Disallow: /assets/og
+
+# Answer engines are welcome on purpose: this page is public marketing material
+# and being quoted correctly in an AI answer is the point. Nothing private lives here.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://yusufgunay-esq.github.io/kemankes-web/sitemap.xml

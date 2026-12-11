@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <g id="mark">
+    <!-- Left architectural pillar of K with 45° chiseled serif terminals and central Gez nock -->
+    <path d="M 252 216 L 372 216 L 372 436 L 296 512 L 372 588 L 372 808 L 252 808 L 280 780 L 280 244 Z" fill="#1B4A3B"/>
+    <!-- Symmetric double-recurve Salur bow limbs forming K's right arms -->
+    <path d="M 656 216 L 756 216 C 748 340 656 436 536 512 C 656 588 748 684 756 808 L 656 808 C 644 696 560 596 420 512 C 560 428 644 328 656 216 Z" fill="#1B4A3B"/>
+    <!-- Central golden Gez / X10 precision diamond -->
+    <path d="M 364 464 L 412 512 L 364 560 L 316 512 Z" fill="#C6A468"/>
+  </g>
+</svg>
