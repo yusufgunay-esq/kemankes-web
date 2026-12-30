@@ -10,7 +10,7 @@ A calm archery scorebook for Android that plots every arrow and reads the group.
 
 [**Open the site**](https://yusufgunay-esq.github.io/kemankes-web/) ·
 [Türkçe](https://yusufgunay-esq.github.io/kemankes-web/tr/) ·
-[Ask for a test seat](mailto:yusuf@gunaystudio.com?subject=Kemankes%20closed%20test)
+[Ask for a test seat](mailto:yusufgunay@gmail.com?subject=Kemankes%20closed%20test)
 
 <img src="assets/img/og-en.png" alt="Kemankes: a World Archery target face with a six-arrow group on the red, a gold group-centre cross and an ellipse, and the score 58 of 60" width="760">
 
@@ -55,7 +55,7 @@ coaching credential.
 ## Try it
 
 Kemankes is in closed testing on Android. Write two lines to
-[yusuf@gunaystudio.com](mailto:yusuf@gunaystudio.com?subject=Kemankes%20closed%20test) —
+[yusufgunay@gmail.com](mailto:yusufgunay@gmail.com?subject=Kemankes%20closed%20test) —
 how you shoot, what you want to fix — and you get the link to join, then tell us what
 broke. There is no waiting-list form and no countdown.
 
@@ -79,7 +79,7 @@ grubu okur: her ok hedef yüzüne işlenir, grup merkezi ve bir sigma elipsi çi
 yüz ölçüsü ve mesafeyle santimetreye, oradan kendi nişangâh vidanın tıklarına çevrilir.
 Reklam yok, hesap zorunluluğu yok, antrenman kaydı telefonda kalır. Android 7.0 ve üzeri,
 Türkçe ve İngilizce. Uygulama kapalı testte; katılmak için
-[yusuf@gunaystudio.com](mailto:yusuf@gunaystudio.com?subject=Kemankes%20kapali%20test)
+[yusufgunay@gmail.com](mailto:yusufgunay@gmail.com?subject=Kemankes%20kapali%20test)
 adresine iki satır yaz.
 
 ---

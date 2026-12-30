@@ -8,7 +8,7 @@
 > start, no advertising SDK and no data broker.
 
 Developer: Yusuf Günay (solo developer, Turkey)
-Contact: yusuf@gunaystudio.com
+Contact: yusufgunay@gmail.com
 Platform: Android only, no iOS version
 Distribution: closed testing on Google Play (no public listing yet)
 Version: 1.0
